@@ -3,7 +3,7 @@
 FROM node:24-slim AS dependencies
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 FROM dependencies AS build
 ARG DATABASE_URL=postgresql://webnex:webnex@127.0.0.1:5432/webnex
@@ -12,6 +12,9 @@ ENV DATABASE_URL=$DATABASE_URL
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV NODE_ENV=production
 COPY . .
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends openssl ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
 RUN npm run db:generate
 RUN npm run build
 

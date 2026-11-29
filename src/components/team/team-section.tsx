@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { TeamProfileCard, type PublicTeamMember } from "@/components/team/team-profile-card";
+import { type PublicTeamMember } from "@/components/team/team-profile-card";
+import { Team3DShowcase } from "@/components/team/team-3d-showcase";
 
 const supportingText = "The people behind the technology. Meet the team working to engineer digital possibilities.";
 
@@ -35,9 +36,11 @@ export function TeamSection({
             Team profiles are temporarily unavailable. Please try again later.
           </p>
         ) : members.length ? (
-          <div className="mt-10 grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {members.slice(0, 3).map((member) => <TeamProfileCard key={member.slug} member={member} />)}
-          </div>
+          <Team3DShowcase
+            members={members.slice(0, 5)}
+            subtitle="NANAKAY GLOBAL TECHNOLOGIES"
+            title="The Team"
+          />
         ) : (
           <p className="mt-8 border border-border bg-white p-5 text-sm text-muted">
             Team profiles will appear here after they have been approved for publication.

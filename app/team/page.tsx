@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
-import { TeamProfileCard } from "@/components/team/team-profile-card";
+import { Team3DShowcase } from "@/components/team/team-3d-showcase";
 import { pageMetadata } from "@/lib/seo";
 import { readPublishedTeamMembers } from "@/server/content/team";
 
@@ -27,9 +27,11 @@ export default async function TeamPage() {
               Team profiles are temporarily unavailable. Please try again later.
             </p>
           ) : team.items.length ? (
-            <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {team.items.map((member) => <TeamProfileCard key={member.slug} member={member} />)}
-            </div>
+            <Team3DShowcase
+              members={team.items}
+              subtitle="NANAKAY GLOBAL TECHNOLOGIES"
+              title="The Team"
+            />
           ) : (
             <p className="border border-border bg-white p-5 text-sm text-muted">
               Team profiles will appear here after they have been approved for publication.

@@ -5,7 +5,7 @@ import { Prisma } from "@/generated/prisma/client";
 import { requireAdminPage } from "@/server/auth/admin-page";
 import { prisma } from "@/server/db";
 
-export const metadata = { title: "Services | WEBNEX Admin" };
+export const metadata = { title: "Services | NANAKAY Admin" };
 
 export default async function AdminServicesPage({
   searchParams,

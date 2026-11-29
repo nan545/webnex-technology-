@@ -12,8 +12,8 @@ test("business WhatsApp link encodes the message for the configured number", () 
   assert.equal(
     createBusinessWhatsAppLink(
       "+233 20 123 4567",
-      "Hello WEBNEX Technologies",
+      "Hello NANAKAY GLOBAL TECHNOLOGIES",
     ),
-    "https://wa.me/233201234567?text=Hello%20WEBNEX%20Technologies",
+    "https://wa.me/233201234567?text=Hello%20NANAKAY%20GLOBAL%20TECHNOLOGIES",
   );
 });

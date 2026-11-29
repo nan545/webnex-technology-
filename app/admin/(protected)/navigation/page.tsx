@@ -2,7 +2,7 @@ import { NavigationEditor } from "@/components/admin/navigation-editor";
 import { requireAdminPage } from "@/server/auth/admin-page";
 import { getNavigationConfiguration } from "@/server/content/site-configuration";
 
-export const metadata = { title: "Navigation | WEBNEX Admin" };
+export const metadata = { title: "Navigation | NANAKAY Admin" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminNavigationPage() {

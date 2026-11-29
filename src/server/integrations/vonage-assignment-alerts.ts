@@ -34,7 +34,7 @@ export async function createVonageAssignmentSender() {
       apiSecret: settings.VONAGE_API_SECRET,
       from: settings.VONAGE_SMS_FROM,
       to: phone,
-      text: `WEBNEX: You have been assigned to "${title}". View your work projects: ${url}`,
+      text: `NANAKAY: You have been assigned to "${title}". View your work projects: ${url}`,
     }),
     sendWhatsApp: (phone: string, title: string) => sendWhatsApp({
       applicationId: settings.VONAGE_APPLICATION_ID,
@@ -141,7 +141,7 @@ async function sendWhatsApp(input: {
         from: input.from,
         to: input.to,
         message_type: "text",
-        text: { body: `WEBNEX: You have been assigned to "${input.title}". View your work projects: ${input.url}` },
+        text: { body: `NANAKAY: You have been assigned to "${input.title}". View your work projects: ${input.url}` },
       };
 
   let response: Response;

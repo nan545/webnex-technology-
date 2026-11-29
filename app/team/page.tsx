@@ -7,7 +7,7 @@ import { readPublishedTeamMembers } from "@/server/content/team";
 
 export const metadata: Metadata = pageMetadata(
   "Our Team",
-  "Meet the team working to engineer digital possibilities at WEBNEX Technologies.",
+  "Meet the team working to engineer digital possibilities at NANAKAY GLOBAL TECHNOLOGIES.",
   "/team",
 );
 

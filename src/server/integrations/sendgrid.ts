@@ -51,7 +51,7 @@ export async function sendWithSendGrid(
           to: [{ email: email.to }],
           custom_args: { outbox_id: email.outboxId },
         }],
-        from: { email: configuration.fromEmail, name: "WEBNEX Technologies" },
+        from: { email: configuration.fromEmail, name: "NANAKAY GLOBAL TECHNOLOGIES" },
         subject: email.subject,
         content: [
           { type: "text/plain", value: email.text },

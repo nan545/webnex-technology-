@@ -1,7 +1,7 @@
 import { MediaLibrary } from "@/components/admin/media-library";
 import { requireAdminPage } from "@/server/auth/admin-page";
 
-export const metadata = { title: "Media library | WEBNEX Admin" };
+export const metadata = { title: "Media library | NANAKAY Admin" };
 export const dynamic = "force-dynamic";
 
 export default async function MediaLibraryPage() {

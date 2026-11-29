@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata(
   "Insights",
-  "Perspectives on software engineering, digital products, and technology from WEBNEX Technologies.",
+  "Perspectives on software engineering, digital products, and technology from NANAKAY GLOBAL TECHNOLOGIES.",
   "/insights",
 );
 

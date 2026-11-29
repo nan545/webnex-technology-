@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   ...pageMetadata(
     "Technology and Innovation for Modern Organizations",
-    "WEBNEX Technologies delivers digital solutions, enterprise software, cloud infrastructure, AI automation, and technology consulting in Ghana and international markets.",
+    "NANAKAY GLOBAL TECHNOLOGIES delivers digital solutions, enterprise software, cloud infrastructure, AI automation, and technology consulting in Ghana and international markets.",
     "/",
   ),
   title: { absolute: `${siteConfig.name} | ${siteConfig.tagline}` },
@@ -56,7 +56,7 @@ export default function Home() {
               Building intelligence. Enabling progress.
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-muted">
-              WEBNEX Technologies helps businesses and institutions operate more efficiently through reliable digital solutions, enterprise software, cloud infrastructure, automation, and technology consulting.
+              NANAKAY GLOBAL TECHNOLOGIES helps businesses and institutions operate more efficiently through reliable digital solutions, enterprise software, cloud infrastructure, automation, and technology consulting.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/contact">Request a Consultation <ArrowRight aria-hidden="true" size={16} /></ButtonLink>
@@ -75,7 +75,7 @@ export default function Home() {
             <p className="text-xl leading-8 text-navy-800">A technology and innovation company delivering digital solutions across web, software, cloud, AI, and consulting.</p>
             <p className="mt-5 leading-7 text-muted">We work with organizations that need dependable systems and a clear path from an operational challenge to an implementable solution. Engagements can range from a focused website to a business application or infrastructure initiative.</p>
             <Link className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-blue-700 hover:text-navy-950" href="/about">
-              Learn about WEBNEX <ArrowRight aria-hidden="true" size={16} />
+              Learn about NANAKAY <ArrowRight aria-hidden="true" size={16} />
             </Link>
           </div>
         </Container>
@@ -121,7 +121,7 @@ export default function Home() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-end">
             <SectionHeading eyebrow="Software products" title="Purpose-built software for specific operating needs." />
-            <p className="max-w-2xl leading-7 text-muted">Explore WEBNEX product solutions for inventory, sales, hospitality operations, and associated management workflows.</p>
+            <p className="max-w-2xl leading-7 text-muted">Explore NANAKAY product solutions for inventory, sales, hospitality operations, and associated management workflows.</p>
           </div>
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
             {products.map((product) => {
@@ -155,7 +155,7 @@ export default function Home() {
 
       <section className="py-16 sm:py-20">
         <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <SectionHeading eyebrow="Why WEBNEX" title="A disciplined approach to technology delivery." />
+          <SectionHeading eyebrow="Why NANAKAY" title="A disciplined approach to technology delivery." />
           <div className="grid gap-4 sm:grid-cols-2">
             {reasons.map((reason) => (
               <article className="border-t border-border pt-5" key={reason.title}>

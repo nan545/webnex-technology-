@@ -18,7 +18,7 @@ export function WhatsAppContactLink({
   const link = phone
     ? createWhatsAppLink(
         phone,
-        `Hello ${name}, thank you for contacting WEBNEX Technologies. We have received your project enquiry and would like to learn more about your requirements.`,
+        `Hello ${name}, thank you for contacting NANAKAY GLOBAL TECHNOLOGIES. We have received your project enquiry and would like to learn more about your requirements.`,
       )
     : null;
 

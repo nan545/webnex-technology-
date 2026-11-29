@@ -4,7 +4,7 @@ import { enquiryStatuses, type EnquiryStatusValue } from "@/lib/validation/enqui
 import { requireAdminPage } from "@/server/auth/admin-page";
 import { prisma } from "@/server/db";
 
-export const metadata = { title: "Sales pipeline | WEBNEX Admin" };
+export const metadata = { title: "Sales pipeline | NANAKAY Admin" };
 
 export default async function PipelinePage() {
   const admin = await requireAdminPage("enquiries:read");

@@ -2,7 +2,7 @@ import { ContactPhoneEditor } from "@/components/admin/contact-phone-editor";
 import { requireAdminPage } from "@/server/auth/admin-page";
 import { getContactPhone } from "@/server/content/site-configuration";
 
-export const metadata = { title: "Settings | WEBNEX Admin" };
+export const metadata = { title: "Settings | NANAKAY Admin" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminSettingsPage() {

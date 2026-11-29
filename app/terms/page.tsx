@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = {
   ...pageMetadata(
     "Terms",
-    "Terms of use status for the WEBNEX Technologies website.",
+    "Terms of use status for the NANAKAY GLOBAL TECHNOLOGIES website.",
     "/terms",
   ),
   robots: { index: false, follow: true },
@@ -16,7 +16,7 @@ export default function TermsPage() {
   return (
     <>
       <PageHero
-        description="Website terms should reflect WEBNEX Technologies’ actual services, jurisdiction, and legal requirements."
+        description="Website terms should reflect NANAKAY GLOBAL TECHNOLOGIES’ actual services, jurisdiction, and legal requirements."
         eyebrow="Terms"
         title="Website terms pending review."
       />
@@ -27,7 +27,7 @@ export default function TermsPage() {
               This is not a legal agreement.
             </h2>
             <p className="mt-4 leading-7 text-muted">
-              Final terms must be reviewed and approved by WEBNEX Technologies
+              Final terms must be reviewed and approved by NANAKAY GLOBAL TECHNOLOGIES
               before launch. This page does not create contractual terms or
               describe products and services beyond the information shown on
               this website.

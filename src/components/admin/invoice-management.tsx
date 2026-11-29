@@ -317,7 +317,7 @@ export function InvoiceManagement({ invoices }: { invoices: InvoiceItem[] }) {
           <article className="invoice-print-view mx-auto max-w-3xl p-6 sm:p-10">
             <div className="flex flex-wrap items-start justify-between gap-5 border-b border-border pb-6">
               <div>
-                <p className="text-xl font-bold tracking-tight text-navy-950">WEBNEX Technologies</p>
+                <p className="text-xl font-bold tracking-tight text-navy-950">NANAKAY GLOBAL TECHNOLOGIES</p>
                 <p className="mt-1 text-sm text-muted">Engineering Digital Possibilities.</p>
               </div>
               <div className="text-right">

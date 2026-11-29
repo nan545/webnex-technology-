@@ -8,7 +8,7 @@ export function BusinessWhatsAppLink() {
 
   const href = createBusinessWhatsAppLink(
     phone,
-    "Hello WEBNEX Technologies, I would like to discuss a project.",
+    "Hello NANAKAY GLOBAL TECHNOLOGIES, I would like to discuss a project.",
   );
   if (!href) {
     console.error(

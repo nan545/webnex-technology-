@@ -40,7 +40,7 @@ export function AdminShell({
   return (
     <div className="min-h-screen bg-slate-50 text-navy-950 lg:grid lg:grid-cols-[250px_minmax(0,1fr)]">
       <aside className="border-b border-border bg-navy-950 text-white lg:min-h-screen lg:border-b-0 lg:border-r">
-        <Link aria-label="WEBNEX Technologies admin" className="flex min-h-[72px] items-center gap-3 border-b border-white/15 px-6" href="/admin">
+        <Link aria-label="NANAKAY GLOBAL TECHNOLOGIES admin" className="flex min-h-[72px] items-center gap-3 border-b border-white/15 px-6" href="/admin">
           <BrandLogo className="w-32" inverse />
           <span className="text-xs font-medium tracking-wide text-blue-200">ADMIN</span>
         </Link>
@@ -87,7 +87,7 @@ export function AdminShell({
         <header className="flex min-h-[72px] items-center justify-between border-b border-border bg-white px-5 sm:px-8">
           <div>
             <p className="text-xs text-muted">Administration / Workspace</p>
-            <p className="mt-1 text-sm font-semibold">WEBNEX Technologies</p>
+            <p className="mt-1 text-sm font-semibold">NANAKAY GLOBAL TECHNOLOGIES</p>
           </div>
           <AdminUserMenu name={admin.name ?? admin.email} />
         </header>

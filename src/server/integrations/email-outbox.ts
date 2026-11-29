@@ -190,7 +190,7 @@ function buildEmail(
     const text = [
       `Hello ${enquiry.name},`,
       "",
-      "Thank you for contacting WEBNEX Technologies. We have received your project enquiry.",
+      "Thank you for contacting NANAKAY GLOBAL TECHNOLOGIES. We have received your project enquiry.",
       `Your reference is ${enquiry.reference}.`,
       "",
       "This message confirms receipt only and does not promise a response time.",
@@ -200,7 +200,7 @@ function buildEmail(
       to: enquiry.email,
       subject: `We received your enquiry ${enquiry.reference}`,
       text,
-      html: `<p>Hello ${safeName},</p><p>Thank you for contacting WEBNEX Technologies. We have received your project enquiry.</p><p>Your reference is <strong>${escapeEmailHtml(enquiry.reference)}</strong>.</p><p>This message confirms receipt only and does not promise a response time.</p>`,
+      html: `<p>Hello ${safeName},</p><p>Thank you for contacting NANAKAY GLOBAL TECHNOLOGIES. We have received your project enquiry.</p><p>Your reference is <strong>${escapeEmailHtml(enquiry.reference)}</strong>.</p><p>This message confirms receipt only and does not promise a response time.</p>`,
     };
   }
   return null;

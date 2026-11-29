@@ -2,7 +2,7 @@ import { ProposalManagement, type ProposalItem } from "@/components/admin/propos
 import { requireAdminPage } from "@/server/auth/admin-page";
 import { prisma } from "@/server/db";
 
-export const metadata = { title: "Proposals | WEBNEX Admin" };
+export const metadata = { title: "Proposals | NANAKAY Admin" };
 
 export default async function ProposalsPage() {
   await requireAdminPage("proposals:manage");

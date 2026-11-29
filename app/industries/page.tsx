@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata(
   "Industries",
-  "Explore business sectors WEBNEX Technologies aims to serve with thoughtful software and digital solutions.",
+  "Explore business sectors NANAKAY GLOBAL TECHNOLOGIES aims to serve with thoughtful software and digital solutions.",
   "/industries",
 );
 

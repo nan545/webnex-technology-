@@ -2,7 +2,7 @@ import { InvoiceManagement, type InvoiceItem } from "@/components/admin/invoice-
 import { requireAdminPage } from "@/server/auth/admin-page";
 import { prisma } from "@/server/db";
 
-export const metadata = { title: "Invoices | WEBNEX Admin" };
+export const metadata = { title: "Invoices | NANAKAY Admin" };
 
 export default async function InvoicesPage() {
   await requireAdminPage("proposals:manage");

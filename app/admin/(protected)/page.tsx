@@ -52,7 +52,7 @@ export default async function AdminDashboardPage() {
         <p className="text-sm font-semibold text-blue-700">Overview</p>
         <h1 className="mt-1 text-2xl font-semibold text-navy-950">Dashboard</h1>
         <p className="mt-2 text-sm text-muted">
-          Current operational records from the WEBNEX database.
+          Current operational records from the NANAKAY database.
         </p>
       </div>
 

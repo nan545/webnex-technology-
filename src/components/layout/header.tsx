@@ -34,7 +34,7 @@ export function Header({ links }: { links: NavigationConfiguration["header"] }) 
     <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur">
       <div className="mx-auto flex min-h-[76px] w-full max-w-7xl items-center justify-between px-6 sm:px-10 lg:px-12">
         <Link
-          aria-label="WEBNEX Technologies home"
+          aria-label="NANAKAY GLOBAL TECHNOLOGIES home"
           className="inline-flex items-center"
           href="/"
           onClick={closeMenus}

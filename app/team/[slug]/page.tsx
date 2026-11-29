@@ -16,12 +16,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!result.member) {
     return pageMetadata(
       "Team profile",
-      "Meet the WEBNEX Technologies team.",
+      "Meet the NANAKAY GLOBAL TECHNOLOGIES team.",
       `/team/${encodeURIComponent(slug)}`,
     );
   }
   const description = result.member.biography?.slice(0, 155) ||
-    `${result.member.name} — ${result.member.title} at WEBNEX Technologies.`;
+    `${result.member.name} — ${result.member.title} at NANAKAY GLOBAL TECHNOLOGIES.`;
   return {
     ...pageMetadata(
       result.member.name,

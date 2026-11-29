@@ -9,7 +9,7 @@ import { readContactPhone } from "@/server/content/site-configuration";
 
 export const metadata: Metadata = pageMetadata(
   "Contact",
-  "Tell WEBNEX Technologies about your project using the enquiry form.",
+  "Tell NANAKAY GLOBAL TECHNOLOGIES about your project using the enquiry form.",
   "/contact",
 );
 

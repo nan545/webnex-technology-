@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = {
   ...pageMetadata(
     "Privacy",
-    "Privacy notice status for the WEBNEX Technologies website.",
+    "Privacy notice status for the NANAKAY GLOBAL TECHNOLOGIES website.",
     "/privacy",
   ),
   robots: { index: false, follow: true },
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
               This is not a final privacy policy.
             </h2>
             <p className="mt-4 leading-7 text-muted">
-              The final notice must be prepared and approved against WEBNEX
+              The final notice must be prepared and approved against NANAKAY GLOBAL TECHNOLOGIES
               Technologies’ actual data practices and applicable legal
               requirements before production use.
             </p>

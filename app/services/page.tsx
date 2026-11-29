@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata(
   "Services",
-  "Explore WEBNEX Technologies digital solutions, software, cloud infrastructure, AI automation, and technology consulting services.",
+  "Explore NANAKAY GLOBAL TECHNOLOGIES digital solutions, software, cloud infrastructure, AI automation, and technology consulting services.",
   "/services",
 );
 

@@ -9,7 +9,7 @@ import { projects } from "@/data/projects";
 
 export const metadata: Metadata = pageMetadata(
   "Projects",
-  "Explore approved WEBNEX Technologies project work and case studies when they are available.",
+  "Explore approved NANAKAY GLOBAL TECHNOLOGIES project work and case studies when they are available.",
   "/projects",
 );
 

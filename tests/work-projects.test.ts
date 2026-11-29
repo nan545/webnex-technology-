@@ -99,7 +99,7 @@ test("assignment dispatcher sends both channels and retries only a failed channe
   });
   process.env.VONAGE_API_KEY = "abcdef";
   process.env.VONAGE_API_SECRET = "private-test-secret";
-  process.env.VONAGE_SMS_FROM = "WEBNEX";
+  process.env.VONAGE_SMS_FROM = "NANAKAY";
   process.env.VONAGE_APPLICATION_ID = "vonage-app-id";
   const { privateKey } = await generateKeyPair("RS256", { extractable: true });
   process.env.VONAGE_PRIVATE_KEY = await exportPKCS8(privateKey);
@@ -211,7 +211,7 @@ test("Vonage rejects permanent SMS errors without marking acceptance", async (t)
   });
   process.env.VONAGE_API_KEY = "abcdef";
   process.env.VONAGE_API_SECRET = "private-test-token";
-  process.env.VONAGE_SMS_FROM = "WEBNEX";
+  process.env.VONAGE_SMS_FROM = "NANAKAY";
   process.env.VONAGE_APPLICATION_ID = "vonage-app-id";
   process.env.VONAGE_PRIVATE_KEY = "unused-for-sms";
   process.env.VONAGE_WHATSAPP_FROM = "+14155552671";
@@ -279,7 +279,7 @@ test("disabled or unauthenticated notification triggers do not dispatch", async 
   assert.equal((await dispatchPOST(new Request("https://example.com", { method: "POST" }))).status, 503);
   process.env.VONAGE_API_KEY = "abcdef";
   process.env.VONAGE_API_SECRET = "test-token";
-  process.env.VONAGE_SMS_FROM = "WEBNEX";
+  process.env.VONAGE_SMS_FROM = "NANAKAY";
   process.env.VONAGE_APPLICATION_ID = "vonage-app-id";
   process.env.VONAGE_PRIVATE_KEY = "test-private-key";
   process.env.VONAGE_WHATSAPP_FROM = "+14155552671";

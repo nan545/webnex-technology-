@@ -5,7 +5,7 @@ import { otherSocialLinkSchema } from "@/lib/validation/team-member";
 import { requireAdminPage } from "@/server/auth/admin-page";
 import { prisma } from "@/server/db";
 
-export const metadata = { title: "Team Members | WEBNEX Admin" };
+export const metadata = { title: "Team Members | NANAKAY Admin" };
 
 export default async function AdminTeamPage({
   searchParams,

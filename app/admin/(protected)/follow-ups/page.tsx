@@ -3,7 +3,7 @@ import { FollowUpTaskList, type FollowUpTaskItem } from "@/components/admin/foll
 import { requireAdminPage } from "@/server/auth/admin-page";
 import { prisma } from "@/server/db";
 
-export const metadata = { title: "Follow-ups | WEBNEX Admin" };
+export const metadata = { title: "Follow-ups | NANAKAY Admin" };
 
 export default async function FollowUpsPage({
   searchParams,

@@ -9,7 +9,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = pageMetadata(
   "Case Studies",
-  "Read verified WEBNEX Technologies case studies when approved project outcomes are available.",
+  "Read verified NANAKAY GLOBAL TECHNOLOGIES case studies when approved project outcomes are available.",
   "/case-studies",
 );
 

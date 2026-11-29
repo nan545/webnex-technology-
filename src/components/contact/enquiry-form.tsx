@@ -250,7 +250,7 @@ export function EnquiryForm({ initialInterest }: { initialInterest?: string } = 
           type="checkbox"
         />
         <span>
-          I agree that WEBNEX Technologies may contact me about this enquiry using WhatsApp.
+          I agree that NANAKAY GLOBAL TECHNOLOGIES may contact me about this enquiry using WhatsApp.
           This is optional and does not subscribe me to marketing messages.
         </span>
       </label>

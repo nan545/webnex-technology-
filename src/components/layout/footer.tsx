@@ -11,7 +11,7 @@ export function Footer({ links }: { links: NavigationConfiguration["footer"] }) 
     <footer className="border-t border-border bg-slate-50">
       <Container className="grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:gap-16">
         <div>
-          <Link aria-label="WEBNEX Technologies home" className="inline-flex" href="/">
+          <Link aria-label="NANAKAY GLOBAL TECHNOLOGIES home" className="inline-flex" href="/">
             <BrandLogo />
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-6 text-muted">

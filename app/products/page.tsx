@@ -12,7 +12,7 @@ import Image from "next/image";
 
 export const metadata: Metadata = pageMetadata(
   "Products",
-  "Explore StockFlow and STAYFLEX business software products from WEBNEX Technologies.",
+  "Explore StockFlow and STAYFLEX business software products from NANAKAY GLOBAL TECHNOLOGIES.",
   "/products",
 );
 

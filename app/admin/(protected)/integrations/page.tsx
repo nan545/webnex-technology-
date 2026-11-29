@@ -4,7 +4,7 @@ import { requireAdminPage } from "@/server/auth/admin-page";
 import { prisma } from "@/server/db";
 import { EmailOutboxManagement } from "@/components/admin/email-outbox-management";
 
-export const metadata = { title: "Integrations | WEBNEX Admin" };
+export const metadata = { title: "Integrations | NANAKAY Admin" };
 
 export default async function IntegrationsPage() {
   await requireAdminPage("settings:manage");

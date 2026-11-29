@@ -1,7 +1,7 @@
 # Phase 7 Audit Report
 
 **Audit date:** 2026-11-11  
-**Scope:** Existing WEBNEX Technologies application through Phase 6. This is a local code/build audit, not a production penetration test or a live-database acceptance test.
+**Scope:** Existing NANAKAY GLOBAL TECHNOLOGIES application through Phase 6. This is a local code/build audit, not a production penetration test or a live-database acceptance test.
 
 ## Executive result
 

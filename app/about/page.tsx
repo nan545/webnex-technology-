@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata(
   "About",
-  "Learn about WEBNEX Technologies, a technology and innovation company delivering digital solutions, software, cloud infrastructure, AI automation, and consulting.",
+  "Learn about NANAKAY GLOBAL TECHNOLOGIES, a technology and innovation company delivering digital solutions, software, cloud infrastructure, AI automation, and consulting.",
   "/about",
 );
 
@@ -46,7 +46,7 @@ export default async function AboutPage() {
     <>
       <PageHero
         description="A Ghana-first technology and innovation company with an international outlook."
-        eyebrow="About WEBNEX"
+        eyebrow="About NANAKAY"
         title="Reliable technology for better ways of working."
         image={{ src: "/images/consulting.webp", alt: "Technology consultants in a planning session" }}
       />
@@ -55,7 +55,7 @@ export default async function AboutPage() {
           <SectionHeading eyebrow="Our focus" title="Technology should solve a real problem." />
           <div className="space-y-5 leading-7 text-muted">
             <p>
-              WEBNEX Technologies delivers digital solutions, enterprise
+              NANAKAY GLOBAL TECHNOLOGIES delivers digital solutions, enterprise
               software, cloud infrastructure, AI-powered automation, and
               technology consulting for businesses and institutions.
             </p>
@@ -100,7 +100,7 @@ export default async function AboutPage() {
               Building Intelligence. Enabling Progress.
             </h2>
             <p className="mt-3 leading-7 text-muted">
-              The approved tagline reflects WEBNEX Technologies’ focus on
+              The approved tagline reflects NANAKAY GLOBAL TECHNOLOGIES’ focus on
               helping businesses explore and build useful digital solutions.
             </p>
           </div>
@@ -126,7 +126,7 @@ export default async function AboutPage() {
               Areas of industry focus
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-              Explore the sectors WEBNEX aims to serve. These areas do not
+              Explore the sectors NANAKAY aims to serve. These areas do not
               represent verified client engagements.
             </p>
           </div>

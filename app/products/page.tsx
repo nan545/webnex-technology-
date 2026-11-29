@@ -9,6 +9,7 @@ import { CtaSection } from "@/components/ui/cta-section";
 import { products } from "@/data/products";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
+import { DepthCard } from "@/components/ui/depth-card";
 
 export const metadata: Metadata = pageMetadata(
   "Products",
@@ -31,7 +32,7 @@ export default function ProductsPage() {
             {products.map((product) => {
               const Icon = product.slug === "stockflow" ? Boxes : Hotel;
               return (
-                <article className="overflow-hidden border border-border bg-white" key={product.slug}>
+                <DepthCard className="overflow-hidden border border-border bg-white" key={product.slug}>
                   <div className="relative aspect-[16/8]">
                     <Image
                       alt={product.slug === "stockflow" ? "Inventory and point-of-sale workspace" : "Modern hotel operations and hospitality"}
@@ -57,7 +58,7 @@ export default function ProductsPage() {
                     Enquire about {product.name} <ArrowRight aria-hidden="true" size={16} />
                   </ButtonLink>
                   </div>
-                </article>
+                </DepthCard>
               );
             })}
           </div>

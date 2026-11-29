@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Industry } from "@/data/industries";
 import Image from "next/image";
+import { DepthCard } from "@/components/ui/depth-card";
 
 const industryImages: Record<string, { src: string; alt: string }> = {
   education: { src: "/images/education.webp", alt: "Students learning in an education environment" },
@@ -17,7 +18,7 @@ export function IndustryCard({ industry }: { industry: Industry }) {
   const image = industryImages[industry.slug];
 
   return (
-    <article className="overflow-hidden border border-border bg-white">
+    <DepthCard className="overflow-hidden border border-border bg-white">
       {image ? (
         <div className="relative aspect-[16/9]">
           <Image alt={image.alt} className="object-cover" fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" src={image.src} />
@@ -38,6 +39,6 @@ export function IndustryCard({ industry }: { industry: Industry }) {
         Explore this industry <ArrowRight aria-hidden="true" size={15} />
       </Link>
       </div>
-    </article>
+    </DepthCard>
   );
 }

@@ -68,6 +68,11 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  .depth-card {
+    transform: none !important;
+    will-change: auto;
+  }
 }
 
 .skip-link {
@@ -103,6 +108,30 @@ html {
 
 .button-primary:hover {
   background: var(--navy-800);
+}
+
+.depth-card {
+  --depth-rx: 0deg;
+  --depth-ry: 0deg;
+  transform: perspective(1200px) rotateX(var(--depth-rx)) rotateY(var(--depth-ry)) translateZ(0);
+  transform-style: preserve-3d;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+  will-change: transform;
+  contain: layout paint;
+}
+
+.depth-card:hover {
+  border-color: rgba(23, 105, 170, 0.58);
+  box-shadow:
+    0 18px 34px rgba(11, 31, 58, 0.10),
+    0 5px 12px rgba(11, 31, 58, 0.06);
+}
+
+.depth-card > * {
+  transform: translateZ(8px);
 }
 
 ::placeholder {
@@ -354,6 +383,12 @@ html {
 
 .team-showcase__profile-link {
   margin: 0.7rem auto 0;
+}
+
+.page-image-3d,
+[class*="aspect-[16"] {
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 @media (max-width: 767px) {

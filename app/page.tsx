@@ -13,6 +13,7 @@ import { serviceDivisions } from "@/data/service-content";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { divisionImages } from "@/data/service-images";
+import { DepthCard } from "@/components/ui/depth-card";
 
 export const dynamic = "force-dynamic";
 
@@ -92,7 +93,7 @@ export default function Home() {
               const Icon = divisionIcons[index] ?? ShieldCheck;
               const image = divisionImages[division.title];
               return (
-                <article className="group border border-border bg-white" key={division.title}>
+                <DepthCard className="group border border-border bg-white" key={division.title}>
                   <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
                     <Image
                       alt={image.alt}
@@ -110,7 +111,7 @@ export default function Home() {
                       Explore division <ArrowRight aria-hidden="true" size={15} />
                     </Link>
                   </div>
-                </article>
+                </DepthCard>
               );
             })}
           </div>
@@ -127,7 +128,7 @@ export default function Home() {
             {products.map((product) => {
               const Icon = product.slug === "stockflow" ? Boxes : Hotel;
               return (
-                <article className="border border-border p-7" key={product.slug}>
+                <DepthCard className="border border-border p-7" key={product.slug}>
                   <span className="grid size-12 place-items-center bg-blue-100 text-blue-700"><Icon aria-hidden="true" size={24} /></span>
                   <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-blue-700">{product.category}</p>
                   <h3 className="mt-3 text-2xl font-semibold text-navy-950">{product.name}</h3>
@@ -135,7 +136,7 @@ export default function Home() {
                   <Link className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-700" href="/products">
                     Explore product <ArrowRight aria-hidden="true" size={16} />
                   </Link>
-                </article>
+                </DepthCard>
               );
             })}
           </div>

@@ -9,6 +9,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { divisionImages } from "@/data/service-images";
+import { DepthCard } from "@/components/ui/depth-card";
 
 export const dynamic = "force-dynamic";
 
@@ -45,7 +46,7 @@ export default function ServicesPage() {
               </div>
               <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {services.map((service) => (
-                  <article className="relative border border-border bg-white p-6" key={service.slug}>
+                  <DepthCard className="relative border border-border bg-white p-6" key={service.slug}>
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">Service</p>
                     <h3 className="mt-3 text-lg font-semibold text-navy-950">
                       <Link className="after:absolute after:inset-0" href={`/services/${service.slug}`}>{service.title}</Link>
@@ -54,7 +55,7 @@ export default function ServicesPage() {
                     <Link className="relative mt-5 inline-flex items-center gap-1 text-sm font-semibold text-blue-700" href={`/services/${service.slug}`}>
                       View service <ArrowRight aria-hidden="true" size={15} />
                     </Link>
-                  </article>
+                  </DepthCard>
                 ))}
               </div>
             </Container>

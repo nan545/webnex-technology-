@@ -28,7 +28,7 @@ export function PageHero({
           </p>
         </div>
         {image ? (
-          <div className="relative aspect-[16/10] overflow-hidden bg-white">
+          <div className="relative aspect-[16/10] overflow-hidden border border-border bg-white shadow-[0_24px_60px_rgba(11,31,58,0.12)] [transform:perspective(1400px)_rotateY(-2deg)_rotateX(1deg)]">
             <Image
               alt={image.alt}
               className="object-cover"

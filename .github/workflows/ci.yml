@@ -39,3 +39,12 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  docker-vps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build VPS Docker image
+        run: docker build --tag webnex-vps:ci .

@@ -2,6 +2,13 @@
 
 **Status:** Not deployment-approved. Render is the selected hosting target; the service plan, database setup and production domain have not been confirmed.
 
+## InterServer VPS deployment package
+
+The repository includes `Dockerfile`, `compose.yaml`, `Caddyfile`,
+`.env.production.example`, `VPS_DEPLOYMENT.md`, migration startup, PostgreSQL
+backups, and Docker CI. These files prepare the application for VPS deployment;
+they do not replace server, DNS, database, credential, backup, or TLS setup.
+
 ## Hosting and architecture
 
 - [ ] Confirm the Render web service supports the project's required Node.js version (currently Node.js 20.19+; local verification used v24.19.0).

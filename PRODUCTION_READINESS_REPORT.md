@@ -1,5 +1,24 @@
 # Production Readiness Report
 
+## VPS deployment readiness update — 2026-11-29
+
+The repository now includes an InterServer-compatible Docker deployment stack:
+
+- Next.js standalone runtime
+- PostgreSQL 16 container
+- Caddy HTTPS/TLS reverse proxy
+- Migration-before-start application entrypoint
+- Database-backed media storage
+- Secrets and environment preflight
+- PostgreSQL backup scripts and restore instructions
+- GitHub Docker-build CI coverage
+- Health endpoint for container readiness
+
+This update makes the application **deployable on a VPS after infrastructure credentials are supplied**.
+It does not prove the application on an actual VPS. Live VPS deployment still requires the server
+address, DNS, SSH access, `.env.production` secrets, database provisioning, the initial role seed,
+the first administrator bootstrap, backup monitoring, and provider credentials.
+
 **Assessment date:** 2026-11-11  
 **Decision: NOT READY — critical blockers remain.**
 

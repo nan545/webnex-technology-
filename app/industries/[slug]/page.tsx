@@ -10,6 +10,9 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { getIndustry, industries } from "@/data/industries";
 import { services } from "@/data/services";
 import { pageMetadata } from "@/lib/seo";
+import { industryGalleries } from "@/data/industry-galleries";
+import { IndustryGallery } from "@/components/industries/industry-gallery";
+import { DepthCard } from "@/components/ui/depth-card";
 
 export function generateStaticParams() {
   return industries.map(({ slug }) => ({ slug }));
@@ -41,7 +44,25 @@ export default async function IndustryDetailPage({
         description={industry.introduction}
         eyebrow="Areas of focus"
         title={industry.title}
+        image={industryGalleries[industry.slug]?.[0]}
       />
+      <Container>
+        <section className="border-b border-border py-12 sm:py-16">
+          <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+            <SectionHeading eyebrow="Sector overview" title={`Understanding ${industry.title.toLowerCase()}.`} />
+            <div className="space-y-5 text-base leading-8 text-muted">
+              <p>{industry.overview}</p>
+              <p>{industry.valueStatement}</p>
+            </div>
+          </div>
+        </section>
+      </Container>
+      <Container>
+        <IndustryGallery
+          images={industryGalleries[industry.slug] ?? []}
+          title={industry.title}
+        />
+      </Container>
       <section className="py-16 sm:py-20">
         <Container className="grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
@@ -72,14 +93,18 @@ export default async function IndustryDetailPage({
         <Container>
           <SectionHeading eyebrow="Related capabilities" title="Services to explore." />
           <div className="mt-8 flex flex-wrap gap-3">
-            {services.slice(0, 4).map((service) => (
-              <Link
-                className="inline-flex min-h-11 items-center gap-2 border border-border bg-white px-4 text-sm font-medium text-navy-800 hover:border-blue-700 hover:text-blue-700"
-                href={`/services/${service.slug}`}
+            {services.slice(0, 6).map((service) => (
+              <DepthCard
+                className="border border-border bg-white"
                 key={service.slug}
               >
-                {service.title} <ArrowRight aria-hidden="true" size={14} />
-              </Link>
+                <Link
+                  className="flex min-h-11 items-center gap-2 px-4 text-sm font-medium text-navy-800 hover:text-blue-700"
+                  href={`/services/${service.slug}`}
+                >
+                  {service.title} <ArrowRight aria-hidden="true" size={14} />
+                </Link>
+              </DepthCard>
             ))}
           </div>
           <p className="mt-6 max-w-2xl text-sm leading-6 text-muted">

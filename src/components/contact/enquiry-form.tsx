@@ -276,8 +276,8 @@ export function EnquiryForm({ initialInterest }: { initialInterest?: string } = 
         {status === "submitting" ? "Sending…" : "Send project enquiry"}
       </button>
       <p className="text-xs leading-5 text-muted">
-        Your details are submitted securely for follow-up. Email notifications
-        will be enabled after the company selects and configures a provider.
+        Your details are submitted securely for follow-up. The NANAKAY team
+        will use your preferred contact method to respond.
       </p>
     </form>
   );

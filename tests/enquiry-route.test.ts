@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { POST } from "../app/api/v1/enquiries/route";
+import { rejectCrossOriginMutation } from "../src/server/security/same-origin";
 
 const endpoint = "http://localhost/api/v1/enquiries";
 const idempotencyKey = "f9c0f13a-2809-4e31-bd86-4f37b77d17d2";
@@ -25,6 +26,21 @@ test("enquiry endpoint rejects cross-origin requests", async () => {
     }),
   );
   assert.equal(response.status, 403);
+});
+
+test("enquiry endpoint accepts the public custom domain through a reverse proxy", () => {
+  const response = rejectCrossOriginMutation(
+    new Request("https://webnex-technology-1.onrender.com/api/v1/enquiries", {
+      method: "POST",
+      headers: {
+        Origin: "https://nanakaytechnologies.com",
+        Host: "nanakaytechnologies.com",
+        "X-Forwarded-Host": "nanakaytechnologies.com",
+        "X-Forwarded-Proto": "https",
+      },
+    }),
+  );
+  assert.equal(response, null);
 });
 
 test("enquiry endpoint requires an idempotency key", async () => {

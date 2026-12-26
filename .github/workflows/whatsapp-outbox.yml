@@ -1,0 +1,43 @@
+name: WhatsApp enquiry notifications
+
+on:
+  schedule:
+    - cron: "3,33 * * * *"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+
+concurrency:
+  group: whatsapp-outbox-dispatch
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger WhatsApp outbox dispatch
+        env:
+          DISPATCH_URL: https://webnex-technology-1.onrender.com/api/internal/whatsapp-outbox
+        run: |
+          node <<'NODE'
+          const oidcUrl = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+          oidcUrl.searchParams.set("audience", "webnex-whatsapp-outbox");
+          const main = async () => {
+            const tokenResponse = await fetch(oidcUrl, {
+              headers: { Authorization: `Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}` },
+            });
+            if (!tokenResponse.ok) throw new Error(`OIDC token request failed: ${tokenResponse.status}`);
+            const { value } = await tokenResponse.json();
+            if (typeof value !== "string") throw new Error("OIDC token missing.");
+            const response = await fetch(process.env.DISPATCH_URL, {
+              method: "POST",
+              headers: { Authorization: `Bearer ${value}` },
+              signal: AbortSignal.timeout(180000),
+            });
+            console.log("Dispatch response:", response.status, await response.text());
+            if (!response.ok) process.exitCode = 1;
+          };
+          main().catch((error) => { console.error(error.message); process.exitCode = 1; });
+          NODE

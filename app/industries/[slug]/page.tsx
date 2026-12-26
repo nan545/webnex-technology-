@@ -20,7 +20,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/industries/[slug]">): Promise<Metadata> {
+}: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const industry = getIndustry(slug);
   if (!industry) return { title: "Industry not found" };
@@ -33,7 +33,7 @@ export async function generateMetadata({
 
 export default async function IndustryDetailPage({
   params,
-}: PageProps<"/industries/[slug]">) {
+}: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const industry = getIndustry(slug);
   if (!industry) notFound();

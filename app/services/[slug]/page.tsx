@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
-}: PageProps<"/services/[slug]">): Promise<Metadata> {
+}: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const { service, unavailable } = await readPublishedServiceForPage(slug);
   if (unavailable && !service) return { title: "Service temporarily unavailable", robots: { index: false, follow: true } };
@@ -31,7 +31,7 @@ export async function generateMetadata({
 
 export default async function ServiceDetailPage({
   params,
-}: PageProps<"/services/[slug]">) {
+}: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const result = await readPublishedServiceForPage(slug);
   if (result.unavailable && !result.service) {

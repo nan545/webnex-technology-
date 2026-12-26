@@ -13,7 +13,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/case-studies/[slug]">): Promise<Metadata> {
+}: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const caseStudy = getCaseStudy(slug);
   if (!caseStudy) return { title: "Case study not found" };
@@ -26,7 +26,7 @@ export async function generateMetadata({
 
 export default async function CaseStudyPage({
   params,
-}: PageProps<"/case-studies/[slug]">) {
+}: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const caseStudy = getCaseStudy(slug);
   if (!caseStudy) notFound();

@@ -39,7 +39,13 @@ function isDatabaseUnavailable(error: unknown): boolean {
   }
   if (!(error instanceof Prisma.PrismaClientKnownRequestError)) return false;
   if (["P1000", "P1001", "P1002", "P1008", "P1017"].includes(error.code)) return true;
-  return error.code === "P2010";
+  if (error.code !== "P2010") return false;
+  if (error.meta?.code === "28P01") return true;
+  const message =
+    typeof error.message === "string"
+      ? error.message
+      : "";
+  return /denied access|password authentication failed|authentication failed/i.test(message);
 }
 
 export async function readWithDatabaseFallback<T>(

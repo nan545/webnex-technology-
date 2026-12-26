@@ -6,6 +6,10 @@ import { resetAdminPassword, resetOtherAdminPassword } from "../src/server/auth/
 import { prisma } from "../src/server/db";
 
 test("offline administrator reset validates, invalidates sessions and audits the change", async (t) => {
+  if (!process.env.TEST_DATABASE_URL) {
+    t.skip("Requires an isolated PostgreSQL test database.");
+    return;
+  }
   const user = prisma.user;
   const audit = prisma.auditLog;
   const transactionDescriptor = Object.getOwnPropertyDescriptor(prisma, "$transaction");
@@ -57,6 +61,10 @@ test("offline administrator reset validates, invalidates sessions and audits the
 });
 
 test("dashboard password reset updates only active administrators and records the actor", async (t) => {
+  if (!process.env.TEST_DATABASE_URL) {
+    t.skip("Requires an isolated PostgreSQL test database.");
+    return;
+  }
   const transactionDescriptor = Object.getOwnPropertyDescriptor(prisma, "$transaction");
   t.after(() => {
     Reflect.deleteProperty(prisma.user, "updateMany");

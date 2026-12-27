@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, MessageSquareText, Phone } from "lucide-react";
+import { MapPin, MessageSquareText, Phone } from "lucide-react";
 import { BusinessWhatsAppLink } from "@/components/contact/business-whatsapp-link";
 import { EnquiryForm } from "@/components/contact/enquiry-form";
 import { Container } from "@/components/ui/container";
@@ -18,7 +18,11 @@ export default async function ContactPage({
 }: {
   searchParams: Promise<{ interest?: string }>;
 }) {
-  const phone = await readContactPhone();
+  const savedPhone = await readContactPhone();
+  const phone =
+    savedPhone
+    || process.env.WHATSAPP_PERSONAL_NUMBER?.trim()
+    || "+233536626329";
   const { interest } = await searchParams;
   return (
     <>
@@ -43,12 +47,6 @@ export default async function ContactPage({
                 <MapPin aria-hidden="true" className="mt-0.5 shrink-0 text-blue-700" size={19} />
                 <span className="text-sm leading-6 text-muted">
                   Ghana-first, with an international outlook.
-                </span>
-              </li>
-              <li className="flex gap-3">
-                <Mail aria-hidden="true" className="mt-0.5 shrink-0 text-blue-700" size={19} />
-                <span className="text-sm leading-6 text-muted">
-                  Direct email details will be added after they are confirmed.
                 </span>
               </li>
               {phone ? (

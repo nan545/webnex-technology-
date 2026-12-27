@@ -57,6 +57,8 @@ export function UserManagement({
   const [contactPhone, setContactPhone] = useState("");
   const [contactSmsEnabled, setContactSmsEnabled] = useState(false);
   const [contactWhatsappEnabled, setContactWhatsappEnabled] = useState(false);
+  const [nameUserId, setNameUserId] = useState<string | null>(null);
+  const [displayName, setDisplayName] = useState("");
 
   function closeReset() {
     setResetUser(null);
@@ -123,6 +125,29 @@ export function UserManagement({
     setContactPhone(user.phone ?? "");
     setContactSmsEnabled(user.smsAlertsEnabled);
     setContactWhatsappEnabled(user.whatsappAlertsEnabled);
+  }
+
+  async function saveName(event: FormEvent<HTMLFormElement>, user: AdminUserRow) {
+    event.preventDefault();
+    setSaving(true);
+    setError("");
+    setMessage("");
+    try {
+      const response = await fetch(`/api/admin/v1/users/${user.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: displayName }),
+      });
+      if (!response.ok) throw new Error(await errorMessage(response));
+      setNameUserId(null);
+      setDisplayName("");
+      setMessage("Administrator display name updated.");
+      router.refresh();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Unable to update the administrator name.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   async function saveContact(event: FormEvent<HTMLFormElement>, user: AdminUserRow) {
@@ -241,6 +266,19 @@ export function UserManagement({
                     <td className="px-4 py-4">
                       <p className="font-medium">{user.name ?? "Name not set"}</p>
                       <p className="mt-1 text-xs text-muted">{user.email}</p>
+                      <button
+                        className="mt-2 min-h-9 border border-border px-3 text-xs font-medium hover:border-blue-700 hover:text-blue-700"
+                        disabled={saving}
+                        onClick={() => {
+                          setNameUserId(nameUserId === user.id ? null : user.id);
+                          setDisplayName(user.name ?? "");
+                          setError("");
+                          setMessage("");
+                        }}
+                        type="button"
+                      >
+                        Edit name
+                      </button>
                     </td>
                     <td className="px-4 py-4">
                       <select
@@ -296,6 +334,27 @@ export function UserManagement({
                       )}
                     </td>
                   </tr>
+                  {nameUserId === user.id ? <tr key={`${user.id}-name`}>
+                    <td className="px-4 py-4" colSpan={6}>
+                      <form className="grid max-w-xl gap-3 sm:grid-cols-[minmax(0,1fr)_auto]" onSubmit={(event) => void saveName(event, user)}>
+                        <label>
+                          <span className="field-label">Administrator display name</span>
+                          <input
+                            className="field-control"
+                            maxLength={120}
+                            minLength={2}
+                            onChange={(event) => setDisplayName(event.target.value)}
+                            required
+                            value={displayName}
+                          />
+                        </label>
+                        <div className="flex items-end gap-2">
+                          <button className="button-primary" disabled={saving} type="submit">{saving ? "Saving…" : "Save name"}</button>
+                          <button className="button-secondary" disabled={saving} onClick={() => setNameUserId(null)} type="button">Cancel</button>
+                        </div>
+                      </form>
+                    </td>
+                  </tr> : null}
                   {contactUserId === user.id ? <tr key={`${user.id}-alerts`}>
                     <td className="px-4 py-4" colSpan={6}>
                       <form className="grid gap-3 sm:grid-cols-2" onSubmit={(event) => void saveContact(event, user)}>

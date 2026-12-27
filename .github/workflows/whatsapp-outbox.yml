@@ -19,7 +19,7 @@ jobs:
     steps:
       - name: Trigger WhatsApp outbox dispatch
         env:
-          DISPATCH_URL: https://webnex-technology-1.onrender.com/api/internal/whatsapp-outbox
+          DISPATCH_URL: https://nanakaytechnologies.com/api/internal/whatsapp-outbox
         run: |
           node <<'NODE'
           const oidcUrl = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
